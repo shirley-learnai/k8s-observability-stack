@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: banking
+
+bases:
+  - ../../base
+
+replicas:
+  - name: audit-service
+    count: 3
+  - name: notification-service
+    count: 3
+
+patches:
+  - path: hpa-patch.yaml

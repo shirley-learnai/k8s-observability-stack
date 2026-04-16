@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboards
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1"
+data:
+  dashboard.yml: |
+    apiVersion: 1
+    providers:
+    - name: 'Banking Services'
+      folder: 'Banking'
+      type: file
+      options:
+        path: /var/lib/grafana/dashboards

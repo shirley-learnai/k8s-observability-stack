@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: banking
+
+bases:
+  - ../../base
+
+patchesStrategicMerge:
+  - replica-patch.yaml
+
+commonLabels:
+  environment: dev
+
+configMapGenerator:
+- name: audit-service-config
+  behavior: merge
+  envs:
+  - config.env
